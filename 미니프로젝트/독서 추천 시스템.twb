@@ -1,0 +1,348 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20243.24.1211.0901                               -->
+<workbook original-version='18.1' source-build='2024.3.2 (20243.24.1211.0901)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <ParameterDefaultValues />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='독서 요일' datatype='string' name='[매개 변수 1]' param-domain-type='list' role='measure' source-field='[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[Calculation_3019593228376674307]' type='nominal' value='&quot;Sunday&quot;'>
+        <calculation class='tableau' formula='&quot;Sunday&quot;' />
+      </column>
+      <column caption='하루 독서량' datatype='integer' name='[매개 변수 2]' param-domain-type='range' role='measure' type='quantitative' value='1'>
+        <calculation class='tableau' formula='1' />
+        <range max='3' min='1' />
+      </column>
+    </datasource>
+    <datasource caption='장르_서명_topic' inline='true' name='federated.0wfdtpi1rgnpuh0zrgud30sbf7s6' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='장르_서명_topic' name='textscan.1tunbf405j77lq194d9tc1jf5cpf'>
+            <connection class='textscan' directory='/Users/shardone/Desktop/SW/BOAZ/1차 미니 프로젝트/data' filename='장르_서명_topic.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.1tunbf405j77lq194d9tc1jf5cpf' name='장르_서명_topic.csv' table='[장르_서명_topic#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='ko_KR' separator=','>
+            <column datatype='string' name='장르' ordinal='0' />
+            <column datatype='string' name='서명' ordinal='1' />
+            <column datatype='integer' name='topic' ordinal='2' />
+            <column datatype='date' name='날짜' ordinal='3' />
+            <column datatype='string' name='요일' ordinal='4' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[장르_서명_topic.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;ko&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;₩&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;ko_KR&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>장르</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[장르]</local-name>
+            <parent-name>[장르_서명_topic.csv]</parent-name>
+            <remote-alias>장르</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LKO_RKR' />
+            <object-id>[장르_서명_topic.csv_C21B40ED1FE84DEF9753C79C66524DD5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>서명</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[서명]</local-name>
+            <parent-name>[장르_서명_topic.csv]</parent-name>
+            <remote-alias>서명</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LKO_RKR' />
+            <object-id>[장르_서명_topic.csv_C21B40ED1FE84DEF9753C79C66524DD5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>topic</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[topic]</local-name>
+            <parent-name>[장르_서명_topic.csv]</parent-name>
+            <remote-alias>topic</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[장르_서명_topic.csv_C21B40ED1FE84DEF9753C79C66524DD5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>날짜</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[날짜]</local-name>
+            <parent-name>[장르_서명_topic.csv]</parent-name>
+            <remote-alias>날짜</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[장르_서명_topic.csv_C21B40ED1FE84DEF9753C79C66524DD5]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>요일</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[요일]</local-name>
+            <parent-name>[장르_서명_topic.csv]</parent-name>
+            <remote-alias>요일</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LKO_RKR' />
+            <object-id>[장르_서명_topic.csv_C21B40ED1FE84DEF9753C79C66524DD5]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='독서할 날짜' datatype='date' name='[Calculation_3019593228376199168]' role='dimension' type='quantitative'>
+        <calculation class='tableau' formula='IF CONTAINS([Parameters].[매개 변수 1], DATENAME(&apos;weekday&apos;, [날짜])) THEN [날짜] END' />
+      </column>
+      <column aggregation='Sum' caption='연도' datatype='integer' name='[Calculation_3019593228376477697]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='YEAR([Calculation_3019593228381466632])' />
+      </column>
+      <column aggregation='Sum' caption='월' datatype='integer' name='[Calculation_3019593228376600578]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='MONTH([Calculation_3019593228381466632])' />
+      </column>
+      <column caption='요일' datatype='string' name='[Calculation_3019593228376674307]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='DATENAME(&apos;weekday&apos;, [Calculation_3019593228381466632])' />
+      </column>
+      <column aggregation='Sum' caption='일' datatype='integer' name='[Calculation_3019593228376879108]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DAY([Calculation_3019593228381466632])' />
+      </column>
+      <column caption='선택한 요일' datatype='boolean' name='[Calculation_3019593228378587141]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CONTAINS([Parameters].[매개 변수 1], DATENAME(&apos;weekday&apos;, [날짜]))' />
+      </column>
+      <column caption='책 배정' datatype='string' name='[Calculation_3019593228378910726]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF INDEX() &lt;= MAX([Parameters].[매개 변수 2]) THEN MIN([서명]) END'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column aggregation='Count' caption='FIXED 날짜' datatype='date' datatype-customized='true' name='[Calculation_3019593228381466632]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATE(DATEPARSE ( &quot;yyyy-MM-dd&quot;, { FIXED [날짜] : MIN(STR(DATEPART(&apos;year&apos;, [날짜])) + &quot;-&quot; + &#10;                      RIGHT(&quot;0&quot; + STR(DATEPART(&apos;month&apos;, [날짜])), 2) + &quot;-&quot; + &#10;                      RIGHT(&quot;0&quot; + STR(DATEPART(&apos;day&apos;, [날짜])), 2)) } )) ' />
+      </column>
+      <column caption='장르_서명_topic.csv' datatype='table' name='[__tableau_internal_object_id__].[장르_서명_topic.csv_C21B40ED1FE84DEF9753C79C66524DD5]' role='measure' type='quantitative' />
+      <column caption='Topic' datatype='integer' name='[topic]' role='measure' type='quantitative' />
+      <column caption='(요일)' datatype='string' hidden='true' name='[요일]' role='dimension' type='nominal' />
+      <drill-paths>
+        <drill-path name='날짜'>
+          <field>[Calculation_3019593228381466632]</field>
+          <field>[Calculation_3019593228376477697]</field>
+          <field>[Calculation_3019593228376600578]</field>
+          <field>[Calculation_3019593228376674307]</field>
+          <field>[Calculation_3019593228376879108]</field>
+        </drill-path>
+      </drill-paths>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;대한민국&quot;' />
+      </semantic-values>
+      <datasource-dependencies datasource='Parameters'>
+        <column caption='독서 요일' datatype='string' name='[매개 변수 1]' param-domain-type='list' role='measure' source-field='[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[Calculation_3019593228376674307]' type='nominal' value='&quot;Sunday&quot;'>
+          <calculation class='tableau' formula='&quot;Sunday&quot;' />
+        </column>
+        <column caption='하루 독서량' datatype='integer' name='[매개 변수 2]' param-domain-type='range' role='measure' type='quantitative' value='1'>
+          <calculation class='tableau' formula='1' />
+          <range max='3' min='1' />
+        </column>
+      </datasource-dependencies>
+      <object-graph>
+        <objects>
+          <object caption='장르_서명_topic.csv' id='장르_서명_topic.csv_C21B40ED1FE84DEF9753C79C66524DD5'>
+            <properties context=''>
+              <relation connection='textscan.1tunbf405j77lq194d9tc1jf5cpf' name='장르_서명_topic.csv' table='[장르_서명_topic#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='ko_KR' separator=','>
+                  <column datatype='string' name='장르' ordinal='0' />
+                  <column datatype='string' name='서명' ordinal='1' />
+                  <column datatype='integer' name='topic' ordinal='2' />
+                  <column datatype='date' name='날짜' ordinal='3' />
+                  <column datatype='string' name='요일' ordinal='4' />
+                </columns>
+              </relation>
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='독서 캘린더'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='장르_서명_topic' name='federated.0wfdtpi1rgnpuh0zrgud30sbf7s6' />
+          </datasources>
+          <datasource-dependencies datasource='federated.0wfdtpi1rgnpuh0zrgud30sbf7s6'>
+            <column-instance column='[장르]' derivation='None' name='[none:장르:nk]' pivot='key' type='nominal' />
+            <column datatype='string' name='[장르]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[none:장르:nk]'>
+            <groupfilter function='level-members' level='[none:장르:nk]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[none:장르:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{13B3CF7E-073B-4121-8147-780EA3B063E7}' />
+    </worksheet>
+  </worksheets>
+  <windows source-height='30'>
+    <window class='worksheet' maximized='true' name='독서 캘린더'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card param='[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[none:장르:nk]' type='filter' />
+            <card mode='list' param='[Parameters].[매개 변수 1]' type='parameter' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[none:Calculation_3019593228376674307:nk]</field>
+            <field>[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[none:Calculation_3019593228378587141:nk]</field>
+            <field>[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[none:Calculation_3019593228381466632:ok]</field>
+            <field>[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[none:날짜:ok]</field>
+            <field>[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[none:장르:nk]</field>
+            <field>[federated.0wfdtpi1rgnpuh0zrgud30sbf7s6].[tdy:Calculation_3019593228381466632:qk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{985EF345-269E-4C82-B09C-D5C0F1D22654}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='384' name='독서 캘린더' width='384'>
+      iVBORw0KGgoAAAANSUhEUgAAAYAAAAGACAYAAACkx7W/AAAACXBIWXMAAA7DAAAOwwHHb6hk
+      AAAMXklEQVR4nO3d629UZb/H4e/M9ETLtOWggGCVEjkYEgTBSPSt/7bvTNSYPAQMwQLFcBCQ
+      Q0tbSg9zeF4QZ28EbdxuWuPvupKm6WSdZl7cn657rdU2+v1+PwCU09zpAwBgZwgAQFECAFDU
+      jgVgZWUlq6urO7V7gPJ2LACdTifdbnendg9QnikggKIEAKAoAQAoSgAAihIAgKIEAKAoAYB/
+      sW63m19++SUvXrxIkly7di29Xi8rKytZWVnJ+vp6Hj58mKdPn6bX62VhYSG9Xi+3bt3K3Nzc
+      4FbtBw8eZH5+PvPz83n27FmuXbuWJFlaWsri4mIWFxeztLSU3/60WK/Xy88///zKsfT7/ayu
+      rmZlZSXPnz9Pt9vN3Nzc9n0YvGZopw8AeHsuX76cycnJXL9+PQcPHsydO3cyOzub+/fvZ2Nj
+      I8vLyzlw4EDGxsZy9erVdLvddDqddDqdNBqNwYDeaDSyubmZ5eXlHD58OIuLi0mS77//PseO
+      HUuStFqttNvtJC8H+7m5uXQ6nSTJ0NBQPvjggzx+/Dhra2u5efNmvvrqq8F22BkCAP9ia2tr
+      +eSTT7K0tJQjR47k6dOnGR4ezkcffZQbN25keno6GxsbSV7+Nn/x4sV8/fXX6fV6mZqaSvJy
+      MF9YWMiDBw8GZwy/GR8fz8zMzGv7ffjwYfbs2ZP5+fmMjY1lfHw87XY7MzMzWVlZyfLy8vZ8
+      APwpAYB/sUajkfX19ayurubWrVuDgffRo0d59OhRPv/888FUTbPZzOrqasbGxtJsvjo7/P77
+      72dlZSW7d+8eRCRJ2u12fvzxxyQvzwA+/vjjNBqN7Nu3L8PDw3n+/HmazWZmZ2fTbrezvr6e
+      //znPzl37tz2fQj8IdcA4F/s5MmTuXz5cg4fPpzTp09ncnIyy8vLuXv3bi5cuJBGozFY9tSp
+      U7l69WpOnDjxSgAajUbGx8fT6/XSbDbT6/WyubmZxcXFtNvtTE1NZWpqKrt3787CwsJgvfn5
+      +SwvL2dxcTG3b99Os9nMlStXcubMmUxMTGzr58CbOQOAf7Hp6el89tlng5+HhobSbrdz9uzZ
+      wWutVivNZjNTU1O5cOFCkmRxcfGVaZpGo5Fnz55l//79SZLJycmMjIxkcnLylf2Njo4Ovg8P
+      D+fIkSPpdDrZtWtXWq1Wzp8//8o2h4YMQTupsVP/EWxxcfGVi0bA2/e/L+r+2Wtvev1NQ8Xv
+      13nT+n+07B/tl+0jv1DImwbbPxqAf//6Xx2ot1rewL/zXAMAKEoAAIoSAICiBACgKAEAKOq1
+      20B//fXXwaPhb9P6+nqmp6cHTxQCsL127DmApaWl1x4iAWD7mAICKEoAAIoSAICiBACgKAEA
+      KEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICi
+      BACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoA
+      AIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACg
+      KAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoS
+      AICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEA
+      KEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICi
+      BACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoA
+      AIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACg
+      KAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoS
+      AICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEA
+      KEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICi
+      BACgKAEAKEoAAIoSAICiBACgKAEAKEoAAIoSAICitgxAv9/P8+fP0+l0kiS3b99OknQ6ncHX
+      xsZG7t+/n36/n42NjfT7/Tx8+DD37t0brAfAP8vQVgvcunUrCwsLefHiRY4dO5a5ubnMzMzk
+      +vXr2dzczNOnT3P+/Pk8evQom5ubuXfvXiYmJrK2tpZms5n9+/dnaGjL3QCwzbY8A3jw4EHO
+      nTuXdrudfr8/GMxPnTqV2dnZTE5OvrLsp59+moWFhSwvL7+9owbgb9syAI1GI71eL51OZ3Am
+      kLycArp06VJOnjz52rLNZjOjo6Nv76gB+Nu2DMDx48fz7bffZmhoKCdOnMjk5GS63W6+++67
+      nDp1KuPj44Nljx49mh9++CGHDx/OyMjIWz1wAP6eLSfn9+3bly+++GLwc6vVSqvVysWLF9Ns
+      vuxHo9FIo9HI/v378+WXXyZJnj9/ns3Nzbd02AD8XY1+v9//Kyusr6+/Nr3z2xTR73/rX19f
+      z8jISBqNxmvbWVpaeuX6AQDb6y/fnvOmuf1ms/nGKR/XAQD+uba8BtDr9bacyun3+9nqRKLb
+      7XomAOAf5I1nAJcuXUq/30+3282HH36YBw8e5NSpU7l69epgOmdsbCzHjh1Lo9HI2tpabt68
+      mdOnTw+20e12Mzc3l36/n4mJiYyMjGRjYyMffPDB9rwzAP7UGwOwa9eu7Nu3L3fv3s3Y2Fh6
+      vV663W5evHiRs2fPJvmfC7/JyymgJ0+e5JtvvsnY2Fh2796d48eP5+jRo3nx4kVu3LiRw4cP
+      b3mWAMD2eS0AnU4njx8/zsLCQnq9Xp48eZJWq5Xk5Z099+/ff7ni0FAOHTqURqORu3fvpt1u
+      58mTJ+n3+2m1WllYWMjevXvz008/ZXZ2Nuvr69v7zgD4U69dA2i1Wjl79mzGxsYyPj6eR48e
+      pdVqZXh4OGfOnMnExEQmJiZeuf//wIEDabVaWVtby+rqasbHxzM1NZUrV65keHg4e/fu3dY3
+      BcDWXjsDaDQaWV9fz9OnT7Nnz540m8202+3cuXMnT548eWXZQ4cO5eDBgxkfH8/Gxkbee++9
+      bGxsZHR0NN1uN++8804OHDjwxttAAdhZb7wGMDo6mj179gz+7k+3283MzExmZmbeuJFGo5F3
+      3303y8vLGR0dzfT0dEZGRnLw4MHBMhMTExkbG3sLbwGA/4u//CDY/xcPggHsLP8QBqAoAQAo
+      SgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIE
+      AKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAA
+      ihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAo
+      AQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIA
+      gKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAo
+      SgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIE
+      AKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAA
+      ihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAo
+      AQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIA
+      gKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAo
+      SgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIE
+      AKAoAQAoSgAAihIAgKIEAKAoAQAoSgAAihIAgKIEAKAoAQAo6r8n1rcBDtfvdAAAAABJRU5E
+      rkJggg==
+    </thumbnail>
+  </thumbnails>
+</workbook>
